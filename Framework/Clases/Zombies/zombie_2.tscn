@@ -307,3 +307,6 @@ debug_color = Color(0.13655758, 0.50541186, 0.31284836, 0.41960785)
 
 [node name="AnimacionImpacto" type="AnimationPlayer" parent="." unique_id=778543652]
 libraries/ = SubResource("AnimationLibrary_sko1v")
+
+[connection signal="area_entered" from="Detector" to="." method="_on_detector_area_entered"]
+[connection signal="area_exited" from="Detector" to="." method="_on_detector_area_exited"]
