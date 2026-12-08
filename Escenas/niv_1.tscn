@@ -2,10 +2,24 @@
 
 [ext_resource type="Texture2D" uid="uid://cclmwdg5vy3wx" path="res://assets/tablero.jpeg" id="1_0iq5i"]
 [ext_resource type="Script" uid="uid://babbx5rqckvmq" path="res://Escenas/niv_1.gd" id="1_t1hom"]
+[ext_resource type="Script" uid="uid://c5am1pk53hp6c" path="res://Framework/Clases/Zombies/Zombie_entrada.gd" id="2_gxusr"]
+[ext_resource type="PackedScene" uid="uid://b1o8o2cq0dote" path="res://Framework/Clases/Zombies/zombie.tscn" id="3_xp323"]
 [ext_resource type="AudioStream" uid="uid://cai725r0y1tnr" path="res://assets/musica/MusicaNiv1.mp3" id="4_7fg2i"]
+[ext_resource type="PackedScene" uid="uid://idvtoejrml21" path="res://Framework/Clases/Zombies/zombie_2.tscn" id="4_15ktw"]
 [ext_resource type="PackedScene" uid="uid://gte6rma28gip" path="res://Framework/UI/hud.tscn" id="5_of4jn"]
 [ext_resource type="Texture2D" uid="uid://oetjj6dqksps" path="res://assets/Barra_de_progreso.webp" id="5_piud5"]
 [ext_resource type="PackedScene" uid="uid://diitls2xwfqnx" path="res://Framework/Clases/cursor_planta.tscn" id="7_n5e8x"]
+
+[sub_resource type="Resource" id="Resource_vcbwe"]
+script = ExtResource("2_gxusr")
+escena = ExtResource("3_xp323")
+peso = 4.0
+metadata/_custom_type_script = "uid://c5am1pk53hp6c"
+
+[sub_resource type="Resource" id="Resource_rnew3"]
+script = ExtResource("2_gxusr")
+escena = ExtResource("4_15ktw")
+metadata/_custom_type_script = "uid://c5am1pk53hp6c"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xna76"]
 atlas = ExtResource("5_piud5")
@@ -20,6 +34,7 @@ script = ExtResource("1_t1hom")
 siguiente_nivel = "uid://bnbqyfr5vox06"
 enemigos_por_oleada = Array[int]([3, 5, 10, 12, 10])
 tiempo_de_oleadas = Array[float]([40.0, 30.0, 30.0, 35.0, 40.0])
+zombies_posibles = Array[ExtResource("2_gxusr")]([SubResource("Resource_vcbwe"), SubResource("Resource_rnew3")])
 nodo_lineas = NodePath("Lineas")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1904071341]

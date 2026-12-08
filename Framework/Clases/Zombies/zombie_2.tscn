@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://idvtoejrml21"]
 
 [ext_resource type="Texture2D" uid="uid://cjej8n0aem068" path="res://assets/zombie_ingles animacion.png" id="1_sa3a6"]
+[ext_resource type="Script" uid="uid://48ck751a4pcj" path="res://Framework/Clases/Zombies/zombie.gd" id="1_vcbwe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vcbwe"]
 atlas = ExtResource("1_sa3a6")
@@ -266,6 +267,9 @@ _data = {
 }
 
 [node name="Zombie2" type="CharacterBody2D" unique_id=381739167]
+script = ExtResource("1_vcbwe")
+salud_maxima = 400.0
+velocidad = 12.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1644305256]
 position = Vector2(-5.9999995, -55.000004)

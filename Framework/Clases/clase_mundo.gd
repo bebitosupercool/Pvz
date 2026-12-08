@@ -40,7 +40,7 @@ var juego_terminado : bool = false
 @export var cantidad_de_oleadas : int = 5
 @export var enemigos_por_oleada : Array[int] = [2]
 @export var tiempo_de_oleadas : Array[float] = [10.0]
-
+@export var zombies_posibles : Array[ZombieEntrada] = []
 var timer_oleada : Timer
 
 #sistema de enemigos
@@ -78,7 +78,7 @@ func inicializar_oleada():
 		return
 
 	#Spawnear enemigos
-	spawnear_enemigos(enemigos_por_oleada[oleada_actual])
+	spawnear_enemigos(enemigos_por_oleada[oleada_actual], oleada_actual + 1)   # <-- ahora pasa el numero de oleada
 	oleada_actual += 1
 
 	#Hacer que espere a la siguiente oleada (solo si todavia hay)
@@ -87,10 +87,10 @@ func inicializar_oleada():
 		timer_oleada.start()
 
 
-func spawnear_enemigos(total : int):
+func spawnear_enemigos(total : int, numero_oleada : int):
 	var lineas := nodo_lineas.get_children()
 	for i in total:
-		var zombie = ZOMBIE_ESCENA.instantiate()
+		var zombie = elegir_zombie(numero_oleada).instantiate()    # <-- antes: ZOMBIE_ESCENA.instantiate()
 		get_tree().current_scene.add_child(zombie)
 		zombie.global_position = lineas.pick_random().global_position
 		enemigos_actuales += 1
@@ -255,3 +255,28 @@ func reanudar():
 	if capa_pausa != null:
 		capa_pausa.queue_free()
 		capa_pausa = null
+
+func elegir_zombie(numero_oleada : int) -> PackedScene:
+	# 1) Quedarnos solo con los zombis validos y que ya pueden salir en esta oleada
+	var candidatos : Array[ZombieEntrada] = []
+	var peso_total := 0.0
+	for entrada in zombies_posibles:
+		if entrada == null or entrada.escena == null:
+			continue                                   # entrada vacia: se ignora
+		if numero_oleada < entrada.oleada_minima:
+			continue                                   # todavia no le toca salir
+		candidatos.append(entrada)
+		peso_total += entrada.peso
+
+	# 2) Si no hay ninguno configurado, sale el zombi normal de siempre
+	if candidatos.is_empty():
+		return ZOMBIE_ESCENA
+
+	# 3) Sorteo ponderado: la tirada cae en el tramo de un zombi
+	var tirada := randf() * peso_total
+	var acumulado := 0.0
+	for entrada in candidatos:
+		acumulado += entrada.peso
+		if tirada < acumulado:
+			return entrada.escena
+	return candidatos.back().escena                    # red de seguridad
