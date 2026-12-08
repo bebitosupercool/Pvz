@@ -66,33 +66,21 @@ region = Rect2(768, 768, 384, 256)
 atlas = ExtResource("1_sa3a6")
 region = Rect2(1152, 768, 384, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kvulu"]
-atlas = ExtResource("1_sa3a6")
-region = Rect2(768, 256, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wge7x"]
-atlas = ExtResource("1_sa3a6")
-region = Rect2(384, 256, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e65to"]
-atlas = ExtResource("1_sa3a6")
-region = Rect2(0, 256, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fiw6n"]
-atlas = ExtResource("1_sa3a6")
-region = Rect2(1152, 0, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ogbpt"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa3a6"]
 atlas = ExtResource("1_sa3a6")
 region = Rect2(768, 0, 384, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6qpyd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvulu"]
 atlas = ExtResource("1_sa3a6")
-region = Rect2(384, 0, 384, 256)
+region = Rect2(1152, 0, 384, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wtecb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wge7x"]
 atlas = ExtResource("1_sa3a6")
-region = Rect2(0, 0, 384, 256)
+region = Rect2(1152, 512, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e65to"]
+atlas = ExtResource("1_sa3a6")
+region = Rect2(0, 768, 384, 256)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vcbwe"]
 animations = [{
@@ -156,6 +144,9 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_sa3a6")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_kvulu")
 }, {
 "duration": 1.0,
@@ -163,18 +154,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e65to")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fiw6n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ogbpt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6qpyd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wtecb")
 }],
 "loop": 1,
 "name": &"comer",
@@ -293,6 +272,7 @@ position = Vector2(-5.9999995, -55.000004)
 scale = Vector2(0.5, 0.469)
 sprite_frames = SubResource("SpriteFrames_vcbwe")
 animation = &"caminar"
+frame_progress = 0.25334755
 speed_scale = 0.35
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1557174859]
