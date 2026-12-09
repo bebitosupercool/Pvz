@@ -24,7 +24,7 @@ func _ready():
 func hay_zombie_en_fila() -> bool:
 	for z in get_tree().get_nodes_in_group("zombies"):
 		# No gastar disparos en un minero que va bajo tierra
-		if z is ZombieMinero and z.esta_bajo_tierra():
+		if z.has_method("esta_bajo_tierra") and z.esta_bajo_tierra():
 			continue
 		var misma_fila : bool = abs(z.global_position.y - global_position.y) < 47.0
 		var al_frente : bool = z.global_position.x > global_position.x

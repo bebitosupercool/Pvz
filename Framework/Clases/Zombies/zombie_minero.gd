@@ -1,4 +1,3 @@
-class_name ZombieMinero
 extends Zombie
 # Zombie minero: cava por debajo de las plantas normales y las atraviesa sin comerlas.
 # Solo se detiene a comer las plantas que tengan bloquea_mineros = true (ej. la Biznaga).
