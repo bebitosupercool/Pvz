@@ -40,7 +40,7 @@ region = Rect2(0, 27, 158, 24)
 
 [node name="Niv1" type="Node2D" unique_id=1416248889 node_paths=PackedStringArray("nodo_lineas")]
 script = ExtResource("1_g7wys")
-enemigos_por_oleada = Array[int]([5, 8, 12, 16, 10])
+enemigos_por_oleada = Array[int]([4, 7, 10, 13, 8])
 tiempo_de_oleadas = Array[float]([40.0, 30.0, 30.0, 35.0, 40.0])
 zombies_posibles = Array[ExtResource("2_a1pfm")]([SubResource("Resource_vcbwe"), SubResource("Resource_qoyet"), SubResource("Resource_a1pfm")])
 nodo_lineas = NodePath("Lineas")
