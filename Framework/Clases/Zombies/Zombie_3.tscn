@@ -267,6 +267,10 @@ _data = {
 }
 
 [node name="Zombie3" type="CharacterBody2D" unique_id=1647263902]
+script = ExtResource("2_mjee7")
+salud_maxima = 300.0
+ataque = 40.0
+velocidad = 20.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1503698402]
 position = Vector2(-5.9999995, -55.000004)
@@ -274,10 +278,6 @@ scale = Vector2(0.5, 0.469)
 sprite_frames = SubResource("SpriteFrames_mjee7")
 animation = &"caminar"
 speed_scale = 0.35
-script = ExtResource("2_mjee7")
-ataque = 50.0
-tiempo_de_ataque = 1.0
-velocidad = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=177317760]
 shape = SubResource("RectangleShape2D_mjpmb")
