@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hw13fphilwu0"]
 
 [ext_resource type="Texture2D" uid="uid://dviuuweb6ic85" path="res://assets/minero.png" id="1_mjee7"]
-[ext_resource type="Script" path="res://Framework/Clases/Zombies/zombie_minero.gd" id="2_mjee7"]
+[ext_resource type="Script" uid="uid://48ck751a4pcj" path="res://Framework/Clases/Zombies/zombie.gd" id="1_mjpmb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mjpmb"]
 atlas = ExtResource("1_mjee7")
@@ -267,7 +267,7 @@ _data = {
 }
 
 [node name="Zombie3" type="CharacterBody2D" unique_id=1647263902]
-script = ExtResource("2_mjee7")
+script = ExtResource("1_mjpmb")
 salud_maxima = 300.0
 ataque = 40.0
 velocidad = 20.0
