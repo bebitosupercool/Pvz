@@ -15,7 +15,7 @@ var capa_pausa : CanvasLayer
 @export_file("*.tscn") var siguiente_nivel : String = ""
 
 const ZOMBIE_ESCENA = preload("res://Framework/Clases/Zombies/zombie.tscn")
-const RUTA_FUENTE = "res://assets/fuentes/PinyonScript-Regular.ttf"
+const RUTA_FUENTE = "res://assets/Font/PinyonScript-Regular.ttf"   # antes apuntaba a assets/fuentes/, que no existe
 
 #Variuables del sistema de lluvia de pitayas
 const SOL_ESCENA = preload("res://Framework/objetos/Sol.tscn")   # verifica la ruta: clic derecho en Sol.tscn > Copiar ruta
@@ -50,6 +50,14 @@ var enemigos_actuales : int = 0
 
 @export var nodo_lineas : Node2D
 
+#Sistema de horda: al llegar al porcentaje sale el aviso y desde ahi solo sale escena_horda
+@export_group("Horda")
+@export_range(0.0, 1.0) var porcentaje_horda : float = 0.7
+# Zombis extra que salen de golpe al activarse la horda (ya cuentan en la barra desde el inicio)
+@export var zombies_en_horda : int = 8
+@export var escena_horda : PackedScene = preload("res://Framework/Clases/Zombies/zombie_2.tscn")
+var horda_activa : bool = false
+
 func inicializar_mundo():
 	#Crear nuestro temporizador
 	timer_oleada = Timer.new()
@@ -64,7 +72,8 @@ func inicializar_mundo():
 	#Calcular enemigos totales
 	for enemigos in enemigos_por_oleada:
 		enemigos_totales += enemigos
-	crear_barra_progreso()   
+	enemigos_totales += zombies_en_horda      # la horda tambien hay que matarla para ganar
+	crear_barra_progreso()
 	iniciar_lluvia_soles()
 	crear_boton_pausa()
 		
@@ -87,14 +96,15 @@ func inicializar_oleada():
 		timer_oleada.start()
 
 
-func spawnear_enemigos(total : int, numero_oleada : int):
+func spawnear_enemigos(total : int, numero_oleada : int, espera_min := 0.5, espera_max := 2.0):
 	var lineas := nodo_lineas.get_children()
 	for i in total:
 		var zombie = elegir_zombie(numero_oleada).instantiate()    # <-- antes: ZOMBIE_ESCENA.instantiate()
 		get_tree().current_scene.add_child(zombie)
 		zombie.global_position = lineas.pick_random().global_position
 		enemigos_actuales += 1
-		await get_tree().create_timer(randf_range(0.5, 2.0)).timeout
+		# false = el temporizador respeta la pausa (antes seguian saliendo zombis con el menu abierto)
+		await get_tree().create_timer(randf_range(espera_min, espera_max), false).timeout
 
 
 func enemigo_abatido():
@@ -103,6 +113,50 @@ func enemigo_abatido():
 	actualizar_progreso()           # <-- antes del if de ganar
 	if enemigos_abatidos >= enemigos_totales:
 		ganar()
+		return
+	revisar_horda()
+
+func revisar_horda():
+	if horda_activa:
+		return
+	var umbral := ceili(enemigos_totales * porcentaje_horda)
+	# Los zombis de la horda aun no salen, asi que no se pueden contar para llegar al umbral
+	umbral = mini(umbral, enemigos_totales - zombies_en_horda)
+	if enemigos_abatidos >= umbral:
+		activar_horda()
+
+func activar_horda():
+	horda_activa = true
+	mostrar_aviso_horda()
+	if zombies_en_horda > 0:
+		spawnear_enemigos(zombies_en_horda, oleada_actual, 0.3, 1.0)
+
+func mostrar_aviso_horda():
+	var capa := CanvasLayer.new()
+	capa.layer = 50                      # encima del HUD, debajo del menu de pausa (100)
+	add_child(capa)
+
+	var etiqueta := Label.new()
+	etiqueta.text = "¡Viene una horda!"
+	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	etiqueta.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	etiqueta.mouse_filter = Control.MOUSE_FILTER_IGNORE   # no bloquear clics en el tablero
+	if ResourceLoader.exists(RUTA_FUENTE):
+		etiqueta.add_theme_font_override("font", load(RUTA_FUENTE))
+	etiqueta.add_theme_font_size_override("font_size", 110)
+	etiqueta.add_theme_color_override("font_color", Color(0.85, 0.12, 0.1))
+	etiqueta.add_theme_color_override("font_outline_color", Color.BLACK)
+	etiqueta.add_theme_constant_override("outline_size", 14)
+	capa.add_child(etiqueta)
+	etiqueta.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# Aparece, se queda un momento y se desvanece
+	etiqueta.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(etiqueta, "modulate:a", 1.0, 0.4)
+	tween.tween_interval(2.5)
+	tween.tween_property(etiqueta, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(capa.queue_free)
 
 func ganar():
 	if siguiente_nivel != "":
@@ -257,6 +311,10 @@ func reanudar():
 		capa_pausa = null
 
 func elegir_zombie(numero_oleada : int) -> PackedScene:
+	# Durante la horda solo sale el zombie de la horda (zombie_2)
+	if horda_activa and escena_horda != null:
+		return escena_horda
+
 	# 1) Quedarnos solo con los zombis validos y que ya pueden salir en esta oleada
 	var candidatos : Array[ZombieEntrada] = []
 	var peso_total := 0.0
