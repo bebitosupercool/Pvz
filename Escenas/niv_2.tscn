@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://gte6rma28gip" path="res://Framework/UI/hud.tscn" id="4_a1pfm"]
 [ext_resource type="PackedScene" uid="uid://idvtoejrml21" path="res://Framework/Clases/Zombies/zombie_2.tscn" id="4_n2unj"]
 [ext_resource type="Texture2D" uid="uid://oetjj6dqksps" path="res://assets/Barra_de_progreso.webp" id="5_cih17"]
+[ext_resource type="PackedScene" uid="uid://hw13fphilwu0" path="res://Framework/Clases/Zombies/Zombie_3.tscn" id="5_n2unj"]
 [ext_resource type="PackedScene" uid="uid://diitls2xwfqnx" path="res://Framework/Clases/cursor_planta.tscn" id="6_n2unj"]
 
 [sub_resource type="Resource" id="Resource_vcbwe"]
@@ -22,6 +23,13 @@ escena = ExtResource("4_n2unj")
 peso = 2.0
 metadata/_custom_type_script = "uid://c5am1pk53hp6c"
 
+[sub_resource type="Resource" id="Resource_a1pfm"]
+script = ExtResource("2_a1pfm")
+escena = ExtResource("5_n2unj")
+peso = 2.0
+oleada_minima = 3
+metadata/_custom_type_script = "uid://c5am1pk53hp6c"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_xna76"]
 atlas = ExtResource("5_cih17")
 region = Rect2(0, 0, 158, 24)
@@ -34,7 +42,7 @@ region = Rect2(0, 27, 158, 24)
 script = ExtResource("1_g7wys")
 enemigos_por_oleada = Array[int]([5, 8, 12, 16, 10])
 tiempo_de_oleadas = Array[float]([40.0, 30.0, 30.0, 35.0, 40.0])
-zombies_posibles = Array[ExtResource("2_a1pfm")]([SubResource("Resource_vcbwe"), SubResource("Resource_qoyet")])
+zombies_posibles = Array[ExtResource("2_a1pfm")]([SubResource("Resource_vcbwe"), SubResource("Resource_qoyet"), SubResource("Resource_a1pfm")])
 nodo_lineas = NodePath("Lineas")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1904071341]
