@@ -9,6 +9,9 @@ var vida :float = 300.0
 
 @export var celdaocup: Vector2i
 
+# Si es true, el zombie minero NO puede atravesar esta planta y se detiene a comerla.
+@export var bloquea_mineros : bool = false
+
 @export var animacion : AnimationPlayer
 @export var animacion_impacto : AnimationPlayer
 func ini_plant():

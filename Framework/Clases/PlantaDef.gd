@@ -15,6 +15,9 @@ const OFFSET_ULTIMA_FASE := Vector2(14.5, 30)
 
 @onready var sprite : Sprite2D = $Sprite2D
 
+func _init():
+	bloquea_mineros = true   # la defensiva (Biznaga) si detiene al minero
+
 func _ready():
 	ini_plant()
 	vidamax += vidaex
