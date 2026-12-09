@@ -13,11 +13,13 @@
 [sub_resource type="Resource" id="Resource_vcbwe"]
 script = ExtResource("2_a1pfm")
 escena = ExtResource("3_cih17")
+peso = 4.0
 metadata/_custom_type_script = "uid://c5am1pk53hp6c"
 
 [sub_resource type="Resource" id="Resource_qoyet"]
 script = ExtResource("2_a1pfm")
 escena = ExtResource("4_n2unj")
+peso = 2.0
 metadata/_custom_type_script = "uid://c5am1pk53hp6c"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xna76"]

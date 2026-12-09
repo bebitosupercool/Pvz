@@ -73,6 +73,11 @@ func _on_detector_area_entered(area):
 	atacar_planta()
 	
 func _on_detector_area_exited(area):
+	# Si otra planta sigue tocando al detector, seguimos comiendo: ahora la siguiente
+	for otra in $Detector.get_overlapping_areas():
+		if otra != area and is_instance_valid(otra):
+			planta_a_atacar = otra.get_parent()
+			return
 	estado_actual = CAMINAR
 	planta_a_atacar = null
 	atacar_planta_timer.stop()
@@ -80,10 +85,11 @@ func _on_detector_area_exited(area):
 
 func atacar_planta():
 	#verificar si la planta es valida
-	if planta_a_atacar != null:
-		planta_a_atacar.recibir_ataque(ataque)
-		atacar_planta_timer.start()
-		print("ATACANDO PLANTA")
+	if is_instance_valid(planta_a_atacar):   # antes: if planta_a_atacar != null
+		if planta_a_atacar != null:
+			planta_a_atacar.recibir_ataque(ataque)
+			atacar_planta_timer.start()
+			print("ATACANDO PLANTA")
 			
 		
 		
